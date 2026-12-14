@@ -1,0 +1,20 @@
+{
+  "paper": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations (Baevski et al., NeurIPS 2020)",
+  "scale_config": {
+    "feature_encoder": "7-layer 1D ConvNet (512 channels, total stride 320 -> ~49 Hz)",
+    "context_network": "4-layer Pre-LN Transformer (dim=256, ffn=1024, heads=4) + ConvPositionalEmbedding",
+    "quantizer": "Product quantization (G=2 groups, V=320 entries, Gumbel-Softmax tau annealed 2.0 -> 0.5)",
+    "pretrain_steps": 3000,
+    "finetune_dataset": "LibriSpeech dev-clean (300 train clips, 60 val clips, 35 epochs)"
+  },
+  "results": {
+    "pretrained_wav2vec2": {
+      "val_wer_pct": 102.4,
+      "val_cer_pct": 76.27
+    },
+    "from_scratch_baseline": {
+      "val_wer_pct": 101.0,
+      "val_cer_pct": 76.12
+    }
+  }
+}
